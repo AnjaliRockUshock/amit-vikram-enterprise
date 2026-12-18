@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\GalleryItem;
+use App\Models\PortfolioItem;
 use App\Models\Product;
 use Illuminate\Database\Seeder;
 
@@ -177,5 +178,74 @@ class CatalogSeeder extends Seeder
         }
 
         GalleryItem::whereNotIn('title', array_column($gallery, 'title'))->delete();
+
+        $portfolio = [
+            [
+                'title' => 'The Ankleshwar counter',
+                'summary' => 'Valves, pipe and fittings from GF-18, Asian Trade Centre, since 2014.',
+                'category' => 'Shop',
+                'place' => 'GIDC, Ankleshwar',
+                'year_label' => 'Since 2014',
+                'image' => '/media/banner/shop.jpg',
+                'image_fit' => 'cover',
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'Flanged ball valves',
+                'summary' => 'Cast and stainless flanged ball valves for process and water lines. Bore size is made up at the counter.',
+                'category' => 'Valves',
+                'place' => 'Ankleshwar',
+                'year_label' => 'Ongoing',
+                'image' => '/media/products/valve-yellow.jpg',
+                'image_fit' => 'contain',
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'MS and stainless pipe',
+                'summary' => 'Mild steel lengths and stainless tubes, cut for the diameter and run on your list.',
+                'category' => 'Pipes',
+                'place' => 'Ankleshwar',
+                'year_label' => 'Ongoing',
+                'image' => '/media/products/pipe-ms.jpg',
+                'image_fit' => 'contain',
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'Pipe fittings',
+                'summary' => 'Elbows, tees, unions and caps in carbon steel and stainless, matched to the pipe on the order.',
+                'category' => 'Fittings',
+                'place' => 'Ankleshwar',
+                'year_label' => 'Ongoing',
+                'image' => '/media/products/fittings-cs.jpg',
+                'image_fit' => 'contain',
+                'sort_order' => 4,
+            ],
+            [
+                'title' => 'CPVC water lines',
+                'summary' => 'CPVC pipe, elbows, tees, valves and solvent cement for hot and cold building lines.',
+                'category' => 'CPVC',
+                'place' => 'Ankleshwar',
+                'year_label' => 'Ongoing',
+                'image' => '/media/products/cpvc.jpg',
+                'image_fit' => 'contain',
+                'sort_order' => 5,
+            ],
+            [
+                'title' => 'Stainless fittings',
+                'summary' => 'Elbows, tees, unions, nipples and sockets where the line needs a cleaner finish.',
+                'category' => 'Fittings',
+                'place' => 'Ankleshwar',
+                'year_label' => 'Ongoing',
+                'image' => '/media/products/fittings-ss.jpg',
+                'image_fit' => 'contain',
+                'sort_order' => 6,
+            ],
+        ];
+
+        foreach ($portfolio as $item) {
+            PortfolioItem::updateOrCreate(['title' => $item['title']], $item);
+        }
+
+        PortfolioItem::whereNotIn('title', array_column($portfolio, 'title'))->delete();
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\GalleryItem;
+use App\Models\PortfolioItem;
 use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -39,6 +40,16 @@ class CatalogController extends Controller
     public function gallery(): JsonResponse
     {
         $items = GalleryItem::query()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json($items);
+    }
+
+    public function portfolio(): JsonResponse
+    {
+        $items = PortfolioItem::query()
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();

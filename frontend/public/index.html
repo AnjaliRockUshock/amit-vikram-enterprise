@@ -10,8 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Newsreader:ital,opsz,wght@0,6..72,450;0,6..72,600;0,6..72,650;1,6..72,450&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=4">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css?v=8">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" hidden>
@@ -52,6 +51,7 @@
         <a href="#range">Range</a>
         <a href="#products">Products</a>
         <a href="#gallery">Gallery</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="#visit">Visit</a>
         <a class="nav-call" id="nav-call" href="tel:+919302798402">
           <svg><use href="#i-phone"></use></svg>
@@ -138,9 +138,21 @@
       </div>
     </section>
 
+    <section id="portfolio" class="section">
+      <div class="section-head">
+        <p class="eyebrow">04 — Portfolio</p>
+        <h2>Supply work from the counter</h2>
+        <p>The lines we pack for plants, sites and buildings around Ankleshwar.</p>
+      </div>
+      <div id="portfolio-filters" class="filters" aria-label="Filter portfolio"></div>
+      <div id="portfolio-grid" class="portfolio-grid">
+        <p class="status">Loading portfolio…</p>
+      </div>
+    </section>
+
     <section id="visit" class="section visit">
       <div class="section-head">
-        <p class="eyebrow">04 — Visit</p>
+        <p class="eyebrow">05 — Visit</p>
         <h2>Come to the counter, or send a note</h2>
       </div>
       <div class="visit-grid">
@@ -175,7 +187,7 @@
               <svg><use href="#i-wa"></use></svg>
               WhatsApp
             </a>
-            <a class="btn btn-line" id="directions" href="https://www.google.com/maps?q=21.622021,73.02297&z=17" target="_blank" rel="noopener">
+            <a class="btn btn-line" id="directions" href="https://www.google.com/maps/search/?api=1&query=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002" target="_blank" rel="noopener">
               <svg><use href="#i-pin"></use></svg>
               Directions
             </a>
@@ -207,7 +219,7 @@
           </form>
         </div>
         <div class="map-wrap">
-          <div id="map" class="shop-map" role="region" aria-label="Map of the shop at Asian Trade Centre, Ankleshwar"></div>
+          <iframe id="map" class="shop-map" title="Map of Asian Trade Centre and the streets around it, Ankleshwar" src="https://maps.google.com/maps?q=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002&z=16&hl=en&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -261,7 +273,6 @@
     <p id="viewer-caption"></p>
   </dialog>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="/js/app.js?v=4" defer></script>
+  <script src="/js/app.js?v=7" defer></script>
 </body>
 </html>
