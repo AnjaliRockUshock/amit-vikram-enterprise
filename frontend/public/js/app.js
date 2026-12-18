@@ -49,6 +49,22 @@ function applyBusiness(business) {
   setText("band-phone", business.phone_display);
   setText("band-gst", business.dealers);
   setText("visit-address", business.address);
+  const head = (business.branches || []).find((branch) => branch.id === "head");
+  const other = (business.branches || []).find((branch) => branch.demo);
+  if (head) {
+    setText("head-role", head.role);
+    setText("head-title", head.title);
+    setText("visit-address", head.address);
+    setText("footer-address", `${head.role} · ${head.address}`);
+  }
+  if (other) {
+    setText("branch-role", other.role);
+    setText("branch-title", other.title);
+    setText("branch-address", other.address);
+    setText("branch-hours", other.hours);
+    setText("footer-branch", `${other.role} · ${other.address}`);
+    setHref("branch-directions", other.map_link);
+  }
   setText("visit-phone", business.phone_display);
   setText("visit-phone-alt", business.phone_alt_display);
   setText("visit-landline", business.landline);
@@ -252,6 +268,10 @@ function bindChrome() {
     const open = links.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
+  document.querySelectorAll("[data-show-map]").forEach((button) => {
+    button.addEventListener("click", () => showBranch(button.dataset.showMap));
+  });
+
   links.addEventListener("click", (event) => {
     if (event.target.closest("a")) {
       links.classList.remove("is-open");
@@ -334,6 +354,36 @@ function bindForm() {
   });
 }
 
+function showBranch(id) {
+  const card = document.querySelector(`[data-branch="${id}"]`);
+  const branch = (state.business?.branches || []).find((item) => item.id === id);
+  document.querySelectorAll("[data-branch]").forEach((item) => {
+    item.classList.toggle("is-selected", item.dataset.branch === id);
+  });
+  const frame = document.getElementById("map");
+  const embed = branch?.map_embed || card?.dataset.map;
+  if (frame && embed) frame.src = embed;
+}
+
+function bindDepth() {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!fine || reduce) return;
+  let current = null;
+  document.addEventListener("pointermove", (event) => {
+    const card = event.target.closest(".card, .work, .shot, .category-grid button");
+    if (card !== current) {
+      if (current) current.style.transform = "";
+      current = card;
+    }
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-6px)`;
+  });
+}
+
 function mountMap(embedUrl) {
   const frame = document.getElementById("map");
   if (!frame) return;
@@ -344,6 +394,7 @@ function mountMap(embedUrl) {
 async function boot() {
   bindChrome();
   bindForm();
+  bindDepth();
   mountMap();
   try {
     const [business, products, gallery, portfolio] = await Promise.all([
