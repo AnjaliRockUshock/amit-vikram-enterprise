@@ -25,6 +25,28 @@ return [
     'longitude' => 73.0234106,
     'map_embed' => 'https://maps.google.com/maps?q=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002&z=16&hl=en&output=embed',
     'map_link' => 'https://www.google.com/maps/search/?api=1&query=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002',
+    'branches' => [
+        [
+            'id' => 'head',
+            'role' => 'Head branch',
+            'title' => 'Ankleshwar counter',
+            'address' => 'GF-18, Asian Trade Centre, Asian Paint Cross Road, GIDC, Ankleshwar, Gujarat 393002',
+            'hours' => 'Monday – Sunday, 9:30 AM – 8:00 PM',
+            'map_embed' => 'https://maps.google.com/maps?q=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002&z=16&hl=en&output=embed',
+            'map_link' => 'https://www.google.com/maps/search/?api=1&query=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002',
+            'demo' => false,
+        ],
+        [
+            'id' => 'bharuch',
+            'role' => 'Branch office',
+            'title' => 'Bharuch counter',
+            'address' => 'Shop 4, Demo Trade Centre, Station Road, Bharuch, Gujarat 392001',
+            'hours' => 'Monday – Sunday, 9:30 AM – 8:00 PM',
+            'map_embed' => 'https://maps.google.com/maps?q=Station+Road,+Bharuch,+Gujarat+392001&z=15&hl=en&output=embed',
+            'map_link' => 'https://www.google.com/maps/search/?api=1&query=Station+Road,+Bharuch,+Gujarat+392001',
+            'demo' => true,
+        ],
+    ],
     'categories' => [
         ['name' => 'Valves', 'blurb' => 'Flanged ball valves in cast steel and stainless'],
         ['name' => 'Fittings', 'blurb' => 'Elbows, tees, unions and caps'],

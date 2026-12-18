@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Newsreader:ital,opsz,wght@0,6..72,450;0,6..72,600;0,6..72,650;1,6..72,450&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=8">
+  <link rel="stylesheet" href="/css/style.css?v=11">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" hidden>
@@ -156,8 +156,9 @@
         <h2>Come to the counter, or send a note</h2>
       </div>
       <div class="visit-grid">
-        <div class="visit-card">
-          <h3>Shop</h3>
+        <div class="visit-card is-selected" data-branch="head" data-map="https://maps.google.com/maps?q=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002&amp;z=16&amp;hl=en&amp;output=embed">
+          <p class="kicker" id="head-role">Head branch</p>
+          <h3 id="head-title">Ankleshwar counter</h3>
           <ul class="contact-list">
             <li>
               <svg><use href="#i-pin"></use></svg>
@@ -191,6 +192,7 @@
               <svg><use href="#i-pin"></use></svg>
               Directions
             </a>
+            <button class="btn btn-line" type="button" data-show-map="head">Show on map</button>
           </div>
 
           <form id="enquiry-form" class="enquiry">
@@ -218,8 +220,36 @@
             <p id="form-status" class="form-status" role="status"></p>
           </form>
         </div>
-        <div class="map-wrap">
-          <iframe id="map" class="shop-map" title="Map of Asian Trade Centre and the streets around it, Ankleshwar" src="https://maps.google.com/maps?q=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002&z=16&hl=en&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="branch-side">
+          <article class="visit-card" data-branch="bharuch" data-map="https://maps.google.com/maps?q=Station+Road,+Bharuch,+Gujarat+392001&amp;z=15&amp;hl=en&amp;output=embed">
+            <p class="kicker"><span id="branch-role">Branch office</span> <span class="demo-tag">Demo address</span></p>
+            <h3 id="branch-title">Bharuch counter</h3>
+            <ul class="contact-list">
+              <li>
+                <svg><use href="#i-pin"></use></svg>
+                <span id="branch-address">Shop 4, Demo Trade Centre, Station Road, Bharuch, Gujarat 392001</span>
+              </li>
+              <li>
+                <svg><use href="#i-phone"></use></svg>
+                <span>
+                  <a id="branch-phone" href="tel:+919302798402">+91 93027 98402</a>
+                  <span>Same line as the head branch for now.</span>
+                </span>
+              </li>
+            </ul>
+            <p class="hours" id="branch-hours">Monday – Sunday, 9:30 AM – 8:00 PM</p>
+            <p class="proprietor">Demo address. Replace it when this counter opens.</p>
+            <div class="visit-actions">
+              <a class="btn btn-line" id="branch-directions" href="https://www.google.com/maps/search/?api=1&query=Station+Road,+Bharuch,+Gujarat+392001" target="_blank" rel="noopener">
+                <svg><use href="#i-pin"></use></svg>
+                Directions
+              </a>
+              <button class="btn btn-solid" type="button" data-show-map="bharuch">Show on map</button>
+            </div>
+          </article>
+          <div class="map-wrap">
+            <iframe id="map" class="shop-map" title="Map of the selected branch" src="https://maps.google.com/maps?q=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002&z=16&hl=en&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -228,7 +258,8 @@
   <footer class="site-footer">
     <div>
       <strong>Amit Vikram Enterprise</strong>
-      <p id="footer-address">GF-18, Asian Trade Centre, Asian Paint Cross Road, GIDC, Ankleshwar, Gujarat 393002</p>
+      <p id="footer-address">Head branch · GF-18, Asian Trade Centre, Asian Paint Cross Road, GIDC, Ankleshwar, Gujarat 393002</p>
+      <p id="footer-branch">Branch office · Shop 4, Demo Trade Centre, Station Road, Bharuch, Gujarat 392001</p>
     </div>
     <p id="footer-meta">Authorised dealer · Rudra, Universal and OSKO</p>
   </footer>
@@ -273,6 +304,6 @@
     <p id="viewer-caption"></p>
   </dialog>
 
-  <script src="/js/app.js?v=7" defer></script>
+  <script src="/js/app.js?v=9" defer></script>
 </body>
 </html>
