@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'name' => 'Amit Vikram Enterprise',
+    'short_name' => 'Amit Vikram',
+    'city' => 'Ankleshwar',
+    'dealers' => 'Rudra, Universal and OSKO',
+    'tagline' => 'Valves, pipes and fittings',
+    'established' => 2014,
+    'headline' => 'Hardware for work that has to hold.',
+    'lede' => 'Flanged ball valves, pipe fittings, stainless and MS pipe, and CPVC lines from our Ankleshwar counter.',
+    'phone_display' => '+91 93027 98402',
+    'phone_e164' => '919302798402',
+    'phone_alt_display' => '+91 78280 76337',
+    'phone_alt_e164' => '917828076337',
+    'landline' => '0755 493 1593',
+    'whatsapp' => '919302798402',
+    'whatsapp_text' => 'Hello Amit Vikram Enterprises, I would like to enquire about hardware.',
+    'email' => '',
+    'address' => 'GF-18, Asian Trade Centre, Asian Paint Cross Road, GIDC, Ankleshwar, Gujarat 393002',
+    'short_address' => 'GF-18, Asian Trade Centre, GIDC, Ankleshwar',
+    'hours' => 'Monday – Sunday, 9:30 AM – 8:00 PM',
+    'banner_image' => '/media/banner/shop.jpg',
+    'map_embed' => 'https://www.google.com/maps?q=Asian+Trade+Centre,+GIDC,+Ankleshwar+393002&z=17&output=embed',
+    'map_link' => 'https://www.google.com/maps?q=21.622021,73.02297&z=17',
+    'categories' => [
+        ['name' => 'Valves', 'blurb' => 'Flanged ball valves in cast steel and stainless'],
+        ['name' => 'Fittings', 'blurb' => 'Elbows, tees, unions and caps'],
+        ['name' => 'Pipes', 'blurb' => 'Stainless tubes and MS pipe lengths'],
+        ['name' => 'CPVC', 'blurb' => 'Hot and cold water pipe, fittings and cement'],
+    ],
+];

@@ -1,0 +1,11 @@
+{
+  "name": "amit-vikram-storefront",
+  "private": true,
+  "description": "Node.js storefront for Amit Vikram Enterprises hardware.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
