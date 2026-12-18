@@ -4,8 +4,10 @@ const state = {
   business: null,
   products: [],
   gallery: [],
+  portfolio: [],
   category: "All",
   galleryCategory: "All",
+  portfolioCategory: "All",
 };
 
 function esc(value) {
@@ -169,6 +171,15 @@ function renderGallery() {
   `).join("");
 }
 
+function openPortfolio(id) {
+  const item = state.portfolio.find((entry) => entry.id === Number(id));
+  if (!item) return;
+  document.getElementById("viewer-image").src = item.image_url;
+  document.getElementById("viewer-image").alt = item.title;
+  document.getElementById("viewer-caption").textContent = `${item.title} — ${item.summary}`;
+  document.getElementById("viewer").showModal();
+}
+
 function openProduct(id) {
   const product = state.products.find((item) => item.id === Number(id));
   if (!product) return;
@@ -181,6 +192,38 @@ function openProduct(id) {
   const link = document.getElementById("dialog-wa");
   link.href = waLink(product.name);
   document.getElementById("product-dialog").showModal();
+}
+
+function renderPortfolio() {
+  const names = ["All", ...new Set(state.portfolio.map((item) => item.category))];
+  document.getElementById("portfolio-filters").innerHTML = names.map((name) => {
+    const active = state.portfolioCategory === name ? "is-active" : "";
+    return `<button type="button" class="${active}" data-portfolio="${esc(name)}">${esc(name)}</button>`;
+  }).join("");
+
+  const grid = document.getElementById("portfolio-grid");
+  const visible = state.portfolio.filter((item) => state.portfolioCategory === "All" || item.category === state.portfolioCategory);
+  if (!state.portfolio.length) {
+    grid.innerHTML = '<p class="status">The portfolio is unavailable. Start the Laravel API, then refresh this page.</p>';
+    return;
+  }
+  grid.innerHTML = visible.map((item, index) => {
+    const lead = state.portfolioCategory === "All" && index === 0 ? " is-lead" : "";
+    const fit = item.image_fit === "cover" ? "fit-cover" : "fit-contain";
+    return `
+      <article class="work${lead}">
+        <button class="work-media" type="button" data-portfolio-id="${item.id}">
+          <img class="${fit}" src="${esc(item.image_url)}" alt="${esc(item.title)}">
+        </button>
+        <div class="work-body">
+          <p class="kicker">${esc(item.category)} · ${esc(item.place)} · ${esc(item.year_label)}</p>
+          <h3>${esc(item.title)}</h3>
+          <p class="desc">${esc(item.summary)}</p>
+          <a class="text-link" href="${esc(waLink(item.title))}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
 function openGallery(id) {
@@ -238,6 +281,16 @@ function bindChrome() {
     const button = event.target.closest("[data-gallery-id]");
     if (button) openGallery(button.dataset.galleryId);
   });
+  document.getElementById("portfolio-filters").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-portfolio]");
+    if (!button) return;
+    state.portfolioCategory = button.dataset.portfolio;
+    renderPortfolio();
+  });
+  document.getElementById("portfolio-grid").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-portfolio-id]");
+    if (button) openPortfolio(button.dataset.portfolioId);
+  });
   document.querySelectorAll("[data-close]").forEach((button) => {
     button.addEventListener("click", () => button.closest("dialog").close());
   });
@@ -281,20 +334,11 @@ function bindForm() {
   });
 }
 
-function mountMap() {
-  const el = document.getElementById("map");
-  if (!el || !window.L || el.dataset.ready === "1") return;
-  el.dataset.ready = "1";
-  const point = [21.622021, 73.02297];
-  const map = L.map(el, { scrollWheelZoom: false }).setView(point, 16);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap',
-  }).addTo(map);
-  L.marker(point).addTo(map).bindPopup("Amit Vikram Enterprise<br>GF-18, Asian Trade Centre, Ankleshwar");
-  const fix = () => map.invalidateSize();
-  window.addEventListener("resize", fix);
-  setTimeout(fix, 200);
+function mountMap(embedUrl) {
+  const frame = document.getElementById("map");
+  if (!frame) return;
+  const src = embedUrl || "https://maps.google.com/maps?q=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002&z=16&hl=en&output=embed";
+  if (frame.getAttribute("src") !== src) frame.src = src;
 }
 
 async function boot() {
@@ -302,23 +346,28 @@ async function boot() {
   bindForm();
   mountMap();
   try {
-    const [business, products, gallery] = await Promise.all([
+    const [business, products, gallery, portfolio] = await Promise.all([
       fetch(`${API}/business`).then((response) => response.json()),
       fetch(`${API}/products`).then((response) => response.json()),
       fetch(`${API}/gallery`).then((response) => response.json()),
+      fetch(`${API}/portfolio`).then((response) => response.json()),
     ]);
     state.business = business;
     state.products = Array.isArray(products) ? products : [];
     state.gallery = Array.isArray(gallery) ? gallery : [];
+    state.portfolio = Array.isArray(portfolio) ? portfolio : [];
     applyBusiness(business);
+    mountMap(business.map_embed);
     renderCategories();
     renderFilters();
     renderProducts();
     renderGallery();
+    renderPortfolio();
   } catch (error) {
     document.getElementById("category-grid").innerHTML = '<p class="status">Departments will load when the Laravel API is running on port 8000.</p>';
     renderProducts();
     renderGallery();
+    renderPortfolio();
   }
 }
 

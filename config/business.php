@@ -21,8 +21,10 @@ return [
     'short_address' => 'GF-18, Asian Trade Centre, GIDC, Ankleshwar',
     'hours' => 'Monday – Sunday, 9:30 AM – 8:00 PM',
     'banner_image' => '/media/banner/shop.jpg',
-    'map_embed' => 'https://www.google.com/maps?q=Asian+Trade+Centre,+GIDC,+Ankleshwar+393002&z=17&output=embed',
-    'map_link' => 'https://www.google.com/maps?q=21.622021,73.02297&z=17',
+    'latitude' => 21.6212192,
+    'longitude' => 73.0234106,
+    'map_embed' => 'https://maps.google.com/maps?q=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002&z=16&hl=en&output=embed',
+    'map_link' => 'https://www.google.com/maps/search/?api=1&query=Asian+Trade+Centre,+Asian+Paint+Cross+Road,+GIDC,+Ankleshwar+393002',
     'categories' => [
         ['name' => 'Valves', 'blurb' => 'Flanged ball valves in cast steel and stainless'],
         ['name' => 'Fittings', 'blurb' => 'Elbows, tees, unions and caps'],
