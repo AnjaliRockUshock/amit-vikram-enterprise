@@ -1,11 +1,23 @@
 const localStorefront = ["localhost", "127.0.0.1"].includes(location.hostname) && location.port === "3000";
-const API = localStorefront ? "http://127.0.0.1:8000/api" : "/api";
-const MEDIA = localStorefront ? "http://127.0.0.1:8000" : "";
+
+function siteBase() {
+  if (localStorefront) return "http://127.0.0.1:8000/";
+  const path = location.pathname;
+  if (path.endsWith("/index.html")) return path.slice(0, -"index.html".length);
+  if (path.endsWith("/")) return path;
+  if (!/\.[a-z0-9]+$/i.test(path)) return path + "/";
+  return path.replace(/\/[^/]*$/, "/");
+}
+
+const BASE = siteBase();
+const API = BASE + "api";
+const MEDIA = BASE.replace(/\/$/, "");
 
 function mediaUrl(path) {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
-  return MEDIA + path;
+  if (path.startsWith("/")) return MEDIA + path;
+  return BASE + path;
 }
 
 const state = {

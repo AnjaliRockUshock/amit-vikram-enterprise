@@ -15,7 +15,7 @@ return [
     'phone_alt_e164' => '917043358593',
     'whatsapp' => '917043358593',
     'whatsapp_text' => 'Hello Amit Vikram Enterprises, I would like to enquire about hardware.',
-    'email' => '',
+    'email' => 'eamitvikram@gmail.com',
     'address' => 'S-1, Asian Trade Centre, Asian Paint Cross Road, GIDC, Ankleshwar, Gujarat 393002',
     'short_address' => 'S-1, Asian Trade Centre, GIDC, Ankleshwar',
     'hours' => 'Monday – Saturday, 09:00 AM – 06:00 PM',

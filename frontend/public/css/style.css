@@ -423,7 +423,7 @@ p { margin: 0; }
   vertical-align: 1px;
 }
 .branch-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.branch-side .map-wrap { height: 340px; flex: 1; }
+.branch-side .map-wrap { height: 420px; min-height: 420px; flex: 1 1 auto; }
 .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .contact-list li, .contact-list a { display: flex; gap: 10px; align-items: flex-start; }
 .contact-list li[hidden] { display: none; }
@@ -458,7 +458,7 @@ textarea { min-height: 120px; resize: vertical; }
   isolation: isolate;
   box-shadow: 0 18px 34px rgba(28, 25, 20, 0.1);
 }
-.shop-map { width: 100%; height: 100%; border: 0; display: block; }
+.shop-map { width: 100%; height: 100%; min-height: 100%; border: 0; display: block; }
 
 .site-footer {
   display: flex;
@@ -566,7 +566,9 @@ dialog::backdrop { background: rgba(23, 21, 18, 0.62); }
   .work.is-lead { grid-column: auto; }
   .band p { border-right: 0; border-bottom: 1px solid rgba(243, 236, 226, 0.12); }
   .promo { margin: 0 16px; padding: 24px 18px; }
-  .map-wrap { height: 360px; }
+  .branch-side .map-wrap,
+  .map-wrap { height: 320px; min-height: 320px; flex: none; }
+  .shop-map { height: 320px; min-height: 320px; }
   .site-footer { flex-direction: column; padding: 22px 16px 88px; }
   .float-wa { display: none; }
   .dock {

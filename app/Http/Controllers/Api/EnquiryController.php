@@ -3,9 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\EnquiryReceived;
 use App\Models\Enquiry;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class EnquiryController extends Controller
 {
@@ -29,6 +33,15 @@ class EnquiryController extends Controller
         $data['product'] = $data['product'] ?? null;
 
         $enquiry = Enquiry::create($data);
+
+        try {
+            Mail::to(config('business.email'))->send(new EnquiryReceived($enquiry));
+        } catch (Throwable $exception) {
+            Log::error('Enquiry email could not be sent.', [
+                'enquiry_id' => $enquiry->id,
+                'error' => $exception->getMessage(),
+            ]);
+        }
 
         return response()->json([
             'message' => $received,
