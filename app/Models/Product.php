@@ -46,6 +46,6 @@ class Product extends Model
             return null;
         }
 
-        return url($this->image);
+        return $this->image;
     }
 }

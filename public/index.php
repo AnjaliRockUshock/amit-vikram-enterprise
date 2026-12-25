@@ -17,4 +17,22 @@ require __DIR__.'/../vendor/autoload.php';
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
+$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+$requestUri = $_SERVER['REQUEST_URI'] ?? '/';
+$path = parse_url($requestUri, PHP_URL_PATH) ?: '/';
+$query = parse_url($requestUri, PHP_URL_QUERY);
+$bases = array_values(array_unique(array_filter([
+    $scriptDir,
+    preg_replace('#/public$#', '', $scriptDir) ?: null,
+])));
+
+foreach ($bases as $base) {
+    if ($base !== '' && $base !== '/' && ($path === $base || str_starts_with($path, $base.'/'))) {
+        $path = substr($path, strlen($base)) ?: '/';
+        break;
+    }
+}
+
+$_SERVER['REQUEST_URI'] = $path.($query ? '?'.$query : '');
+
 $app->handleRequest(Request::capture());
