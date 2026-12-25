@@ -1,4 +1,12 @@
-const API = "http://127.0.0.1:8000/api";
+const localStorefront = ["localhost", "127.0.0.1"].includes(location.hostname) && location.port === "3000";
+const API = localStorefront ? "http://127.0.0.1:8000/api" : "/api";
+const MEDIA = localStorefront ? "http://127.0.0.1:8000" : "";
+
+function mediaUrl(path) {
+  if (!path) return "";
+  if (/^https?:\/\//i.test(path)) return path;
+  return MEDIA + path;
+}
 
 const state = {
   business: null,
@@ -20,7 +28,7 @@ function esc(value) {
 
 function waLink(productName) {
   const business = state.business;
-  const number = business?.whatsapp || "919302798402";
+  const number = business?.whatsapp || "917043358593";
   const text = productName
     ? `Hello ${business?.name || "Amit Vikram Enterprises"}, I want to enquire about ${productName}.`
     : business?.whatsapp_text || "Hello Amit Vikram Enterprises, I would like to enquire about hardware.";
@@ -94,7 +102,7 @@ function applyBusiness(business) {
 
   const hero = document.getElementById("hero-image");
   if (hero && business.banner_image) {
-    hero.src = business.banner_image;
+    hero.src = mediaUrl(business.banner_image);
   }
   document.title = `${business.name} · ${business.city || "Hardware"}`;
 }
@@ -129,7 +137,7 @@ function renderProducts() {
   const grid = document.getElementById("product-grid");
   const visible = state.products.filter((product) => state.category === "All" || product.category === state.category);
   if (!state.products.length) {
-    grid.innerHTML = '<p class="status">The product list is unavailable. Start the Laravel API, then refresh this page.</p>';
+    grid.innerHTML = '<p class="status">The product list could not be loaded. Refresh the page, or call the counter.</p>';
     return;
   }
   if (!visible.length) {
@@ -139,7 +147,7 @@ function renderProducts() {
   grid.innerHTML = visible.map((product) => `
     <article class="card">
       <button class="card-media" type="button" data-product="${product.id}">
-        <img src="${esc(product.image_url)}" alt="${esc(product.name)}">
+        <img src="${esc(mediaUrl(product.image_url))}" alt="${esc(product.name)}">
         ${product.featured ? '<span class="badge">Counter pick</span>' : ""}
         ${product.in_stock ? "" : '<span class="stock">Ask us</span>'}
       </button>
@@ -173,12 +181,12 @@ function renderGallery() {
   const grid = document.getElementById("gallery-grid");
   const visible = state.gallery.filter((item) => state.galleryCategory === "All" || item.category === state.galleryCategory);
   if (!state.gallery.length) {
-    grid.innerHTML = '<p class="status">The gallery is unavailable. Start the Laravel API, then refresh this page.</p>';
+    grid.innerHTML = '<p class="status">The gallery could not be loaded. Refresh the page, or call the counter.</p>';
     return;
   }
   grid.innerHTML = visible.map((item) => `
     <button class="shot${item.category === "Certificates" ? " is-certificate" : ""}" type="button" data-gallery-id="${item.id}">
-      <img src="${esc(item.image_url)}" alt="${esc(item.caption || item.title)}">
+      <img src="${esc(mediaUrl(item.image_url))}" alt="${esc(item.caption || item.title)}">
       <span class="caption">
         <strong>${esc(item.title)}</strong>
         <span>${esc(item.caption || item.category)}</span>
@@ -190,7 +198,7 @@ function renderGallery() {
 function openPortfolio(id) {
   const item = state.portfolio.find((entry) => entry.id === Number(id));
   if (!item) return;
-  document.getElementById("viewer-image").src = item.image_url;
+  document.getElementById("viewer-image").src = mediaUrl(item.image_url);
   document.getElementById("viewer-image").alt = item.title;
   document.getElementById("viewer-caption").textContent = `${item.title} — ${item.summary}`;
   document.getElementById("viewer").showModal();
@@ -199,7 +207,7 @@ function openPortfolio(id) {
 function openProduct(id) {
   const product = state.products.find((item) => item.id === Number(id));
   if (!product) return;
-  document.getElementById("dialog-image").src = product.image_url;
+  document.getElementById("dialog-image").src = mediaUrl(product.image_url);
   document.getElementById("dialog-image").alt = product.name;
   document.getElementById("dialog-kicker").textContent = `${product.category} · ${product.sku}`;
   document.getElementById("dialog-title").textContent = product.name;
@@ -220,7 +228,7 @@ function renderPortfolio() {
   const grid = document.getElementById("portfolio-grid");
   const visible = state.portfolio.filter((item) => state.portfolioCategory === "All" || item.category === state.portfolioCategory);
   if (!state.portfolio.length) {
-    grid.innerHTML = '<p class="status">The portfolio is unavailable. Start the Laravel API, then refresh this page.</p>';
+    grid.innerHTML = '<p class="status">The portfolio could not be loaded. Refresh the page, or call the counter.</p>';
     return;
   }
   grid.innerHTML = visible.map((item, index) => {
@@ -229,7 +237,7 @@ function renderPortfolio() {
     return `
       <article class="work${lead}">
         <button class="work-media" type="button" data-portfolio-id="${item.id}">
-          <img class="${fit}" src="${esc(item.image_url)}" alt="${esc(item.title)}">
+          <img class="${fit}" src="${esc(mediaUrl(item.image_url))}" alt="${esc(item.title)}">
         </button>
         <div class="work-body">
           <p class="kicker">${esc(item.category)} · ${esc(item.place)} · ${esc(item.year_label)}</p>
@@ -245,7 +253,7 @@ function renderPortfolio() {
 function openGallery(id) {
   const item = state.gallery.find((entry) => entry.id === Number(id));
   if (!item) return;
-  document.getElementById("viewer-image").src = item.image_url;
+  document.getElementById("viewer-image").src = mediaUrl(item.image_url);
   document.getElementById("viewer-image").alt = item.caption || item.title;
   document.getElementById("viewer-caption").textContent = `${item.title} — ${item.caption || item.category}`;
   document.getElementById("viewer").showModal();
@@ -415,7 +423,7 @@ async function boot() {
     renderGallery();
     renderPortfolio();
   } catch (error) {
-    document.getElementById("category-grid").innerHTML = '<p class="status">Departments will load when the Laravel API is running on port 8000.</p>';
+    document.getElementById("category-grid").innerHTML = '<p class="status">The shop list could not be loaded. Refresh the page, or call the counter.</p>';
     renderProducts();
     renderGallery();
     renderPortfolio();

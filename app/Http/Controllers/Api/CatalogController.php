@@ -14,7 +14,6 @@ class CatalogController extends Controller
     public function business(): JsonResponse
     {
         $business = config('business');
-        $business['banner_image'] = url($business['banner_image']);
         $business['whatsapp_url'] = 'https://wa.me/'.$business['whatsapp'].'?text='.rawurlencode($business['whatsapp_text']);
         $business['tel_url'] = 'tel:+'.$business['phone_e164'];
         $business['tel_alt_url'] = 'tel:+'.$business['phone_alt_e164'];

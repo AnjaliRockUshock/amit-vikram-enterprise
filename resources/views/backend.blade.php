@@ -16,7 +16,7 @@
     <main>
         <p>Amit Vikram Enterprises</p>
         <h1>Hardware API is running.</h1>
-        <p>The shop website is the Node.js storefront at <a href="http://127.0.0.1:3000">http://127.0.0.1:3000</a>.</p>
+        <p>The shop website is this same site. Open the home page to see the counter.</p>
         <p>Catalog endpoints: <code>/api/business</code>, <code>/api/products</code>, <code>/api/gallery</code>, <code>/api/portfolio</code>. Enquiries are posted to <code>/api/enquiries</code>.</p>
     </main>
 </body>
