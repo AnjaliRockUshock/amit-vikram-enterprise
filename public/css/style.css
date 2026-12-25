@@ -135,7 +135,7 @@ p { margin: 0; }
   font-weight: 600;
   margin-bottom: 14px;
 }
-.hero h1 { font-size: clamp(3rem, 5.4vw, 5.1rem); max-width: 11ch; }
+.hero h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); max-width: 14ch; }
 .lede { margin-top: 18px; max-width: 38rem; color: var(--muted); font-size: 1.15rem; }
 .hero-actions, .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .hero-meta { margin-top: 22px; color: var(--muted); font-size: 0.95rem; }
@@ -199,7 +199,7 @@ p { margin: 0; }
 .band strong, .band span { display: block; }
 .band span { color: #c9bfb2; font-size: 0.92rem; margin-top: 4px; }
 
-.section { padding: 72px 28px; max-width: 1180px; margin: 0 auto; }
+.section { padding: 72px 28px; max-width: 1180px; margin: 0 auto; scroll-margin-top: calc(var(--header) + 12px); }
 .section-head { max-width: 38rem; margin-bottom: 28px; }
 #gallery .section-head,
 #portfolio .section-head,
@@ -207,6 +207,7 @@ p { margin: 0; }
 .section-head h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
 .section-head p:last-child { margin-top: 10px; color: var(--muted); }
 .section-products { padding-top: 10px; }
+.about-copy { display: grid; gap: 14px; max-width: 46rem; color: var(--muted); font-size: 1.05rem; }
 
 .category-grid, .product-grid, .gallery-grid, .portfolio-grid {
   min-height: 80px;
