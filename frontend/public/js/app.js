@@ -104,7 +104,7 @@ function applyBusiness(business) {
   if (hero && business.banner_image) {
     hero.src = mediaUrl(business.banner_image);
   }
-  document.title = `${business.name} · ${business.city || "Hardware"}`;
+  document.title = business.seo_title || "Tee Elbow Distributors in Ankleshwar GIDC | Amit Vikram Enterprise";
 }
 
 function renderCategories() {
